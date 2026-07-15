@@ -116,15 +116,13 @@ pip install torch transformers numpy pyyaml
 
 **保存记忆：**
 ```bash
-python memory.py --config memory.yaml --outdir ./output \
-  --save_type conversation --save_input_path ./input/memory_save_input.json
+python b5_memory.py --config ../configs/memory.yaml --save_type conversation --save_input_path ../data/memory_inputs/memory_save_input.json --outdir ../outputs/B5_memory
 ```
 *观察点：`./output/saved_memory.json` 生成，`conversations/conv_001.md` 被创建，`memory_index.json` 新增条目。*
 
 **加载记忆 (ID 模式)：**
 ```bash
-python memory.py --config memory.yaml --outdir ./output \
-  --retrieval_mode id --select_memory_ids mem_conversation_conv_001
+python b5_memory.py --config ../configs/memory.yaml --select_memory_ids mem_conversation_conv_000 --use_global_memory true --query "Agent 系统如何调用工具？" --outdir ../outputs/B5_memory
 ```
 *观察点：`./output/selected_memory.json` 生成，包含 `status: success` 及对应的记忆内容。*
 
@@ -167,14 +165,12 @@ python memory.py --config memory.yaml --outdir ./output \
 
 **向量检索：**
 ```bash
-python memory.py --config memory.yaml --outdir ./output \
-  --retrieval_mode vector --query "如何配置本地大模型？" --top_k 3
+python b5_memory.py --config ../configs/memory.yaml --outdir ../outputs/B5_memory --retrieval_mode vector --query "用户上周讨论过的机器学习项目进展" --top_k 3
 ```
 
 **图检索：**
 ```bash
-python memory.py --config memory.yaml --outdir ./output \
-  --retrieval_mode graph --query "如何配置本地大模型？" --k_hops 2
+python b5_memory.py --config ../configs/memory.yaml --outdir ../outputs/B5_memory --retrieval_mode graph --query "用户上次提到的部署问题" --top_k 2 --graph_type llm
 ```
 *观察点：图检索返回的 ID 数量通常大于向量检索，且包含了与 Seed 语义相关的扩展记忆。*
 
