@@ -1,0 +1,121 @@
+runtime:
+  default_mode: prompt_json
+
+model:
+  active_profile: qwen35_27b
+  backend: openai_compatible # openai_compatible 或 transformers
+
+  # transformers 使用
+  model_name_or_path: ../models/Qwen3.5-4B
+  tokenizer_name_or_path: ../models/Qwen3.5-4B
+  local_files_only: true
+  trust_remote_code: true
+  torch_dtype: bfloat16
+  device_map: auto
+
+  # openai_compatible 使用
+  api_model: huihui_ai/qwen3.5-abliterated:27b-Claude
+  base_url: http://localhost:11434/v1/
+  tokenizer: data/tokenizer.json
+  api_key_env:
+  api_key:
+  timeout_seconds: 180
+  enable_thinking: true
+  # 描述当前 B4 调用链已开放的能力，而非底层模型的理论能力。
+  capabilities:
+    text_input: true
+    image_input: true
+    tool_calling: true
+    thinking: true
+  response_format:
+  extra_headers:
+  extra_body:
+
+models:
+  qwen35_27b:
+    label: Qwen3.5 27B
+    backend: openai_compatible
+    api_model: huihui_ai/qwen3.5-abliterated:27b-Claude
+    base_url: http://localhost:11434/v1/
+    tokenizer: data/tokenizer.json
+    api_key_env:
+    api_key:
+    timeout_seconds: 180
+    enable_thinking: true
+    capabilities:
+      text_input: true
+      image_input: true
+      tool_calling: true
+      thinking: true
+    response_format:
+    extra_headers:
+    extra_body:
+  qwen35_9b:
+    label: Qwen3.5 9B
+    backend: openai_compatible
+    api_model: huihui_ai/qwen3.5-abliterated:9b-Claude
+    base_url: http://localhost:11434/v1/
+    tokenizer: data/tokenizer.json
+    api_key_env:
+    api_key:
+    timeout_seconds: 180
+    enable_thinking: true
+    capabilities:
+      text_input: true
+      image_input: true
+      tool_calling: true
+      thinking: true
+    response_format:
+    extra_headers:
+    extra_body:
+  qwen35_4b:
+    label: Qwen3.5 4B
+    backend: transformers
+    model_name_or_path: ../models/Qwen3.5-4B
+    tokenizer_name_or_path: ../models/Qwen3.5-4B
+    local_files_only: true
+    trust_remote_code: true
+    torch_dtype: bfloat16
+    device_map: auto
+    capabilities:
+      text_input: true
+      image_input: false
+      tool_calling: true
+      thinking: false
+  deepseek:
+    label: deepseek
+    backend: openai_compatible
+    api_model: deepseek-ai/deepseek-v4-flash
+    base_url: https://aicat.sumnece.com/v1
+    tokenizer: data/tokenizer.json
+    api_key_env: DEEPSEEK_API_KEY
+    api_key: 
+    timeout_seconds: 180
+    enable_thinking: true
+    capabilities:
+      text_input: true
+      image_input: false
+      tool_calling: true
+      thinking: true
+    response_format:
+    extra_headers:
+    extra_body:
+generation:
+  max_new_tokens: 4096
+  max_tokens: 4096
+  do_sample: true
+  temperature: 0.3
+  top_p: 1
+
+context:
+  max_input_tokens: 12800
+
+tool_calling:
+  mode: prompt_json
+  # prompt: 将 tools_schema 嵌入系统提示词；parameter: 通过模型接口的 tools 参数传入
+  tools_schema_passing: prompt
+
+outputs:
+  save_raw_output: true
+  save_ai_message: true
+  save_prompt_text: true
