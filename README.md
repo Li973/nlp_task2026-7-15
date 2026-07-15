@@ -192,7 +192,8 @@ python memory.py --config memory.yaml --outdir ./output \
 
 #### 演示命令
 ```bash
-python XX.py --config ../configs/memory.yaml --outdir ../outputs/B5_memory --retrieval_mode graph --query "用户上次提到的部署问题" --top_k 3 --graph_type llm
+python memory.py --config memory.yaml --outdir ./output \
+  --self_check_id mem_conversation_conv_001
 ```
 *观察点：生成 `self_check_result.json`，包含 `confidence` 分数和 `llm_reasoning`。*
 
