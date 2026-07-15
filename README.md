@@ -65,17 +65,7 @@ pip install torch transformers numpy pyyaml
 
 ## 3. 文件结构与接口边界
 
-### 3.1 文件结构
-
-```text
-b5_memory/
-├── memory.py             # 核心代码：包含 LocalLLMEngine, MemoryStore 及 CLI 入口
-├── memory.yaml           # 配置文件：定义路径、模型路径、最大字符限制等
-├── memory_index.json     # 索引文件：记录所有记忆的元数据与 Embedding
-└── README.md             # 本说明文档
-```
-
-### 3.2 接口边界
+### 3.1 接口
 
 | 类型 | 来源 / 去向 | 数据格式 | 说明 |
 |---|---|---|---|
